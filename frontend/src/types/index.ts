@@ -76,3 +76,69 @@ export interface ApiResponseEnvelope<T> {
   data: T;
   error?: ApiErrorPayload;
 }
+
+export interface DashboardTableCard {
+  tableName: string;
+  rowCount: number;
+  columnCount: number;
+  snapshotCount: number;
+  fileCount: number;
+  storageBytes: number;
+  lastCommittedAt: string | null;
+  numericColumns: string[];
+  categoricalColumns: string[];
+  temporalColumns: string[];
+}
+
+export interface RecentSnapshotActivity {
+  tableName: string;
+  snapshotId: string;
+  operation: string;
+  committedAt: string;
+}
+
+export interface DashboardOverviewData {
+  engine: {
+    name: "StarRocks";
+    catalog: string;
+    status: "online";
+    version: string;
+    latencyMs: number;
+  };
+  namespace: string;
+  summary: {
+    tableCount: number;
+    totalRows: number;
+    totalSnapshots: number;
+    totalFiles: number;
+    totalStorageBytes: number;
+  };
+  tables: DashboardTableCard[];
+  recentActivity: RecentSnapshotActivity[];
+}
+
+export interface DashboardBreakdownItem {
+  label: string;
+  count: number;
+  percentage: number;
+  metricSum: number | null;
+  metricAvg: number | null;
+}
+
+export interface DashboardTableSummaryData {
+  tableName: string;
+  namespace: string;
+  rowCount: number;
+  durationMs: number;
+  availableGroupBy: string[];
+  availableMetrics: string[];
+  selectedGroupBy: string | null;
+  selectedMetric: string | null;
+  metricTotals: {
+    sum: number;
+    avg: number;
+    min: number;
+    max: number;
+  } | null;
+  breakdown: DashboardBreakdownItem[];
+}

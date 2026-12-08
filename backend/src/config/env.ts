@@ -12,6 +12,21 @@ export const config = {
     schema: process.env.TRINO_SCHEMA ?? "banking",
   },
 
+  // StarRocks OLAP Engine
+  starrocks: {
+    host: process.env.STARROCKS_HOST ?? "localhost",
+    port: Number(process.env.STARROCKS_PORT ?? 9030),
+    user: process.env.STARROCKS_USER ?? "root",
+    password: process.env.STARROCKS_PASSWORD ?? "",
+    catalog: process.env.STARROCKS_CATALOG ?? "iceberg_catalog",
+    defaultNamespace:
+      process.env.STARROCKS_NAMESPACE ?? process.env.DEFAULT_NAMESPACE ?? "banking",
+    internalRestUri:
+      process.env.STARROCKS_ICEBERG_REST_URI ?? "http://iceberg-rest:8181",
+    internalMinioEndpoint:
+      process.env.STARROCKS_MINIO_ENDPOINT ?? "http://minio:9000",
+  },
+
   // MinIO / S3 Object Storage
   minio: {
     endpoint: process.env.MINIO_ENDPOINT ?? "http://localhost:9000",

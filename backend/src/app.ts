@@ -4,6 +4,7 @@ import "dotenv/config";
 
 import tableRoutes from "./routes/table.routes.js";
 import queryRoutes from "./routes/query.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 import { notFoundHandler } from "./middlewares/notFound.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
@@ -24,6 +25,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/tables", tableRoutes);
 app.use("/api/query", queryRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // Must come after all routes
 app.use(notFoundHandler);

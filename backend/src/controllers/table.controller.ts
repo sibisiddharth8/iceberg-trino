@@ -11,6 +11,7 @@ import {
   dropIcebergTable,
   clearAllIcebergTables,
 } from "../services/iceberg.service.js";
+import { refreshStarRocksTableBestEffort } from "../services/dashboard.service.js";
 
 export const ingestTableController: RequestHandler = asyncHandler(
   async (req, res) => {
@@ -50,6 +51,8 @@ export const ingestTableController: RequestHandler = asyncHandler(
         tableName,
         namespace,
       });
+
+      await refreshStarRocksTableBestEffort(tableName, namespace);
 
       res.status(200).json(apiResponse(result, result.message));
     } finally {
