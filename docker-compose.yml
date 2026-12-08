@@ -42,6 +42,28 @@ services:
     depends_on:
       - minio
 
+  starrocks:
+    image: starrocks/allin1-ubuntu:latest
+    container_name: finance-starrocks
+    hostname: finance-starrocks
+    ports:
+      - "9030:9030"
+      - "8030:8030"
+      - "8040:8040"
+    environment:
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin123
+      AWS_REGION: us-east-1
+    volumes:
+      - starrocks_fe_meta:/data/deploy/starrocks/fe/meta
+      - starrocks_be_storage:/data/deploy/starrocks/be/storage
+      - ./starrocks/init_iceberg_catalog.sql:/etc/starrocks/init_iceberg_catalog.sql:ro
+    depends_on:
+      - iceberg-rest
+      - minio
+
 volumes:
   minio_data:
   iceberg_catalog_data:
+  starrocks_fe_meta:
+  starrocks_be_storage:
